@@ -1,0 +1,777 @@
+/* =========================
+WHY CHOOSE
+========================= */
+
+.whyChoose{
+  background:#fff;
+  overflow:hidden;
+}
+
+
+.container{
+  max-width:1366px;
+  margin:0 auto;
+  padding:7rem 5rem;
+}
+
+
+.grid{
+  display:grid;
+  grid-template-columns:.9fr 1.1fr;
+  align-items:center;
+  gap:5rem;
+}
+
+
+/* =========================
+LEFT CONTENT
+========================= */
+
+
+.copy{
+
+  max-width:500px;
+
+  display:flex;
+
+  flex-direction:column;
+
+  justify-content:center;
+
+  opacity:0;
+
+  transform:translateY(40px);
+
+}
+
+
+
+.show .copy{
+
+  animation:
+
+  leftReveal 1s cubic-bezier(.16,1,.3,1)
+
+  forwards;
+
+}
+
+
+
+
+.eyebrow{
+
+  font-family:var(--font-body);
+
+  font-size:.85rem;
+
+  font-weight:600;
+
+  letter-spacing:.28em;
+
+  text-transform:uppercase;
+
+  color:var(--color-ember-dark);
+
+  opacity:0;
+
+  transform:translateY(20px);
+
+}
+
+
+
+
+.show .eyebrow{
+
+  animation:
+
+  fadeSlideUp .8s ease .15s forwards;
+
+}
+
+
+
+
+.title{
+
+  margin-top:.8rem;
+
+  font-family:var(--font-display);
+
+  font-size:
+
+  clamp(2.8rem,3.6vw,3.8rem);
+
+  font-weight:500;
+
+  line-height:1.05;
+
+  color:var(--color-ink);
+
+  opacity:0;
+
+  transform:translateY(30px);
+
+}
+
+
+
+
+.show .title{
+
+  animation:
+
+  fadeSlideUp .9s cubic-bezier(.16,1,.3,1)
+
+  .25s forwards;
+
+}
+
+
+
+
+.titleAccent{
+
+  font-family:var(--font-heading-deco);
+
+  color:var(--color-ember);
+
+  text-transform:uppercase;
+
+  font-weight:700;
+
+}
+
+
+
+
+
+.description{
+
+  margin-top:1.4rem;
+
+  max-width:420px;
+
+  font-family:var(--font-body);
+
+  font-size:1rem;
+
+  line-height:1.75;
+
+  color:var(--color-gray);
+
+  opacity:0;
+
+  transform:translateY(30px);
+
+}
+
+
+
+
+.show .description{
+
+  animation:
+
+  fadeSlideUp .9s cubic-bezier(.16,1,.3,1)
+
+  .4s forwards;
+
+}
+
+
+
+
+
+.descriptionAccent{
+
+  color:var(--color-ember);
+
+  font-weight:600;
+
+}
+
+
+
+/* =========================
+PROCESS
+========================= */
+
+
+.process{
+
+  margin-top:4.2rem;
+
+  padding-top:1.8rem;
+
+  border-top:
+
+  1px solid rgba(11,11,11,.12);
+
+  opacity:0;
+
+  transform:translateY(35px);
+
+}
+
+
+
+
+.show .process{
+
+  animation:
+
+  fadeSlideUp .9s cubic-bezier(.16,1,.3,1)
+
+  .55s forwards;
+
+}
+
+
+
+
+
+.processTitle{
+
+  margin:0 0 1rem;
+
+  font-family:var(--font-body);
+
+  font-size:.85rem;
+
+  font-weight:600;
+
+  letter-spacing:.28em;
+
+  text-transform:uppercase;
+
+  color:var(--color-ember-dark);
+
+}
+
+
+
+
+.processFlow{
+
+  display:flex;
+
+  align-items:center;
+
+  flex-wrap:wrap;
+
+  gap:.9rem;
+
+}
+
+
+
+
+.processStep{
+
+  font-family:var(--font-display);
+
+  font-size:1rem;
+
+  font-weight:600;
+
+  color:var(--color-ink);
+
+  transition:.3s ease;
+
+}
+
+
+
+
+.processStep:hover{
+
+  color:var(--color-ember);
+
+  transform:translateY(-3px);
+
+}
+
+
+
+
+.processArrow{
+
+  font-size:1rem;
+
+  color:var(--color-ember);
+
+}
+
+
+
+/* =========================
+RIGHT FEATURES
+========================= */
+
+
+.list{
+
+  list-style:none;
+
+  padding:0;
+
+  margin:0;
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:.7rem;
+
+}
+
+
+
+
+.item{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:1.2rem;
+
+  padding-bottom:.75rem;
+
+  border-bottom:
+
+  1px solid rgba(11,11,11,.12);
+
+  opacity:0;
+
+  transform:
+
+  translateX(100px)
+
+  scale(.96);
+
+}
+.item:last-child{
+
+  border-bottom:none;
+
+}
+
+
+
+.show .item{
+
+  animation:
+
+  cardMotion .8s cubic-bezier(.22,1,.36,1)
+
+  var(--delay)
+
+  forwards;
+
+}
+
+
+
+/* =========================
+IMAGE
+========================= */
+
+
+.imageWrap{
+
+  width:8.5rem;
+
+  height:8.5rem;
+
+  flex-shrink:0;
+
+  border-radius:50%;
+
+  overflow:hidden;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border:5px solid #fff;
+
+  background:#fff;
+
+  opacity:0;
+
+  transform:scale(.8);
+
+}
+
+
+
+
+.show .imageWrap{
+
+  animation:
+
+  imageReveal .8s cubic-bezier(.34,1.56,.64,1)
+
+  var(--delay)
+
+  forwards;
+
+}
+
+
+
+
+.imageWrap img{
+
+  width:100%;
+
+  height:100%;
+
+  object-fit:cover;
+
+  display:block;
+
+}
+
+
+
+/* =========================
+CARD TEXT
+========================= */
+
+
+.number{
+
+  margin:0;
+
+  font-family:var(--font-display);
+
+  font-size:2.6rem;
+
+  font-weight:600;
+
+  line-height:1;
+
+  color:var(--color-ember);
+
+}
+
+
+
+
+.itemTitle{
+
+  margin-top:.3rem;
+
+  font-family:var(--font-display);
+
+  font-size:1.4rem;
+
+  font-weight:600;
+
+  color:var(--color-ink);
+
+}
+
+
+
+
+.itemText{
+
+  margin-top:.3rem;
+
+  max-width:24rem;
+
+  font-family:var(--font-body);
+
+  font-size:.95rem;
+
+  line-height:1.5;
+
+  color:var(--color-gray-light);
+
+}
+
+
+
+/* =========================
+ANIMATIONS
+========================= */
+
+
+@keyframes leftReveal{
+
+from{
+
+  opacity:0;
+
+  transform:translateY(40px);
+
+}
+
+to{
+
+  opacity:1;
+
+  transform:translateY(0);
+
+}
+
+}
+
+
+
+@keyframes fadeSlideUp{
+
+from{
+
+  opacity:0;
+
+  transform:translateY(30px);
+
+}
+
+to{
+
+  opacity:1;
+
+  transform:translateY(0);
+
+}
+
+}
+
+
+
+@keyframes cardMotion{
+
+from{
+
+  opacity:0;
+
+  transform:
+
+  translateX(100px)
+
+  scale(.96);
+
+}
+
+to{
+
+  opacity:1;
+
+  transform:
+
+  translateX(0)
+
+  scale(1);
+
+}
+
+}
+
+
+
+@keyframes imageReveal{
+
+from{
+
+  opacity:0;
+
+  transform:scale(.8);
+
+}
+
+to{
+
+  opacity:1;
+
+  transform:scale(1);
+
+}
+
+}
+
+
+
+/* =========================
+TABLET
+========================= */
+
+
+@media(max-width:1024px){
+
+
+.container{
+
+  padding:5rem 3rem;
+
+}
+
+
+
+.grid{
+
+  grid-template-columns:1fr;
+
+  gap:4rem;
+
+}
+
+
+
+/* CENTER LEFT CONTENT */
+
+.copy{
+
+  max-width:600px;
+
+  margin:0 auto;
+
+  text-align:center;
+
+  align-items:center;
+
+}
+
+
+
+.eyebrow,
+.title,
+.description{
+
+  text-align:center;
+
+}
+
+
+
+.description{
+
+  margin-left:auto;
+
+  margin-right:auto;
+
+}
+
+
+
+/* REMOVE PROCESS */
+
+.process{
+
+  display:none;
+
+}
+
+
+
+/* KEEP CARDS HORIZONTAL */
+
+.list{
+
+  width:100%;
+
+  max-width:760px;
+
+  margin:0 auto;
+
+}
+
+
+
+.item{
+
+  justify-content:flex-start;
+
+}
+
+}
+
+
+
+/* =========================
+MOBILE
+========================= */
+
+
+@media(max-width:768px){
+
+
+.container{
+
+  padding:4rem 1.25rem;
+
+}
+
+
+
+.copy{
+
+  width:100%;
+
+  text-align:center;
+
+  align-items:center;
+
+}
+
+
+
+.eyebrow,
+.title,
+.description{
+
+  text-align:center;
+
+}
+
+
+
+.item{
+
+  gap:1rem;
+
+}
+
+
+
+.imageWrap{
+
+  width:5.5rem;
+
+  height:5.5rem;
+
+}
+
+
+
+.number{
+
+  font-size:2.2rem;
+
+}
+
+
+
+.itemTitle{
+
+  font-size:1.25rem;
+
+}
+
+
+
+.itemText{
+
+  font-size:.9rem;
+
+}
+
+}

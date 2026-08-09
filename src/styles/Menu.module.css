@@ -1,0 +1,133 @@
+.menu{
+  background:#fff;
+  padding:5rem 0;
+  overflow:hidden;
+}
+
+.container{
+  width:min(1366px,100%);
+  margin-inline:auto;
+  padding:0 1.25rem;
+}
+
+.heading{
+  max-width:42rem;
+  margin:0 auto;
+  text-align:center;
+  animation:fadeUp .8s cubic-bezier(.22,1,.36,1) both;
+}
+
+.eyebrow{
+  font-family:var(--font-body);
+  font-size:1.125rem;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--color-ember-dark);
+}
+
+.title{
+  margin-top:1rem;
+  font-family:var(--font-display);
+  font-size:clamp(2.25rem,3.4vw,3.125rem);
+  font-weight:500;
+  color:var(--color-ink);
+}
+
+.titleAccent{
+  font-family:var(--font-heading-deco);
+  font-weight:700;
+  text-transform:uppercase;
+  color:var(--color-ember);
+}
+
+.cardsGrid{
+  margin-top:3rem;
+  display:grid;
+  grid-template-columns:repeat(1,minmax(0,1fr));
+  gap:2rem;
+}
+
+.footerBar{
+  margin-top:3.5rem;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:1.5rem;
+  text-align:center;
+  animation:fadeUp .8s .25s cubic-bezier(.22,1,.36,1) both;
+}
+
+.footerText{
+  max-width:42rem;
+  font-family:var(--font-body);
+  font-size:1rem;
+  line-height:1.7;
+  color:var(--color-gray);
+}
+
+.footerTextStrong{
+  font-weight:600;
+  color:var(--color-ink);
+}
+
+.footerButton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:1rem 2rem;
+  border-radius:999px;
+  border:1px solid var(--color-ember);
+  color:var(--color-ember);
+  font-family:var(--font-body);
+  font-size:1.125rem;
+  font-weight:600;
+  text-decoration:none;
+  transition:transform .35s ease,background-color .35s ease,color .35s ease,box-shadow .35s ease;
+}
+
+.footerButton:hover{
+  transform:translateY(-4px);
+  background:var(--color-ember);
+  color:#fff;
+  box-shadow:0 15px 35px rgba(217,108,44,.25);
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(35px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+@media (min-width:640px){
+  .cardsGrid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+}
+
+@media (min-width:1024px){
+  .menu{
+    padding:7rem 0;
+  }
+
+  .container{
+    padding:0 5rem;
+  }
+
+  .cardsGrid{
+    margin-top:4rem;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:2.5rem;
+  }
+
+  .footerBar{
+    margin-top:4rem;
+    flex-direction:row;
+    justify-content:space-between;
+    text-align:left;
+  }
+}

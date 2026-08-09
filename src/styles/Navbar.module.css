@@ -1,0 +1,413 @@
+.navbar{
+  position:fixed;
+  top:0;
+  left:0;
+  width:100%;
+  z-index:1000;
+  background:rgba(255,252,249,.72);
+  border-bottom:1px solid rgba(11,11,11,.08);
+  backdrop-filter:blur(18px);
+  -webkit-backdrop-filter:blur(18px);
+  transition:
+    background .4s ease,
+    box-shadow .4s ease;
+}
+
+.navbar:hover{
+  background:rgba(255,252,249,.86);
+  box-shadow:0 10px 35px rgba(0,0,0,.06);
+}
+
+.container{
+  width:min(1366px,100%);
+  min-height:104px;
+  margin:0 auto;
+  padding:0 5rem;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2rem;
+}
+
+.logo{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  flex-shrink:0;
+  text-decoration:none;
+  line-height:0;
+  transition:transform .4s cubic-bezier(.22,1,.36,1);
+}
+
+.logo:hover{
+  transform:translateY(-2px);
+}
+
+.logoMark{
+  width:34px;
+  height:34px;
+  object-fit:contain;
+  display:block;
+  margin-bottom:5px;
+}
+
+.logoText{
+  width:112px;
+  height:auto;
+  display:block;
+  object-fit:contain;
+}
+
+.navLinks{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  gap:2rem;
+}
+
+.navLink{
+  position:relative;
+  padding:.5rem 0;
+  color:var(--color-ink);
+  font-family:var(--font-body);
+  font-size:.88rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+  transition:
+    color .3s ease,
+    transform .3s ease;
+}
+
+.navLink::after{
+  content:"";
+  position:absolute;
+  left:50%;
+  bottom:0;
+  width:0;
+  height:2px;
+  border-radius:999px;
+  background:var(--color-ember);
+  transform:translateX(-50%);
+  transition:
+    width .35s cubic-bezier(.22,1,.36,1);
+}
+
+.navLink:hover{
+  color:var(--color-ember);
+  transform:translateY(-2px);
+}
+
+.navLink:hover::after{
+  width:100%;
+}
+
+/* =========================
+   RESERVE TABLE CTA
+   ========================= */
+
+.reserveButton{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  min-height:50px;
+  padding:0 1.5rem;
+  border:1px solid var(--color-ember);
+  border-radius:999px;
+  background:var(--color-ember);
+  color:#fff;
+  font-family:var(--font-body);
+  font-size:.88rem;
+  font-weight:600;
+  letter-spacing:.07em;
+  text-transform:uppercase;
+  text-decoration:none;
+  white-space:nowrap;
+  cursor:pointer;
+  box-shadow:
+    0 14px 32px rgba(217,108,44,.24);
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    box-shadow .35s ease,
+    background-color .35s ease,
+    color .35s ease;
+}
+
+.reserveButton:hover{
+  transform:translateY(-4px);
+  box-shadow:
+    0 22px 45px rgba(217,108,44,.35);
+}
+
+.reserveButton:focus-visible{
+  outline:2px solid var(--color-ember);
+  outline-offset:4px;
+}
+
+/* =========================
+   MOBILE MENU BUTTON
+   ========================= */
+
+.menuButton{
+  display:none;
+  width:46px;
+  height:46px;
+  padding:0;
+  border:1px solid rgba(11,11,11,.12);
+  border-radius:50%;
+  background:rgba(255,255,255,.65);
+  cursor:pointer;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  gap:5px;
+  transition:
+    background .3s ease,
+    border-color .3s ease,
+    transform .3s ease;
+}
+
+.menuButton:hover{
+  background:#fff;
+  border-color:var(--color-ember);
+  transform:translateY(-2px);
+}
+
+.menuButton span{
+  width:19px;
+  height:1.5px;
+  background:var(--color-ink);
+  transition:
+    transform .35s cubic-bezier(.22,1,.36,1),
+    opacity .25s ease;
+}
+
+.menuButtonOpen span:nth-child(1){
+  transform:translateY(6.5px) rotate(45deg);
+}
+
+.menuButtonOpen span:nth-child(2){
+  opacity:0;
+}
+
+.menuButtonOpen span:nth-child(3){
+  transform:translateY(-6.5px) rotate(-45deg);
+}
+
+/* =========================
+   1200px
+   ========================= */
+
+@media(max-width:1200px){
+
+  .container{
+    padding:0 3rem;
+  }
+
+  .navLinks{
+    gap:1.4rem;
+  }
+
+  .navLink{
+    font-size:.8rem;
+  }
+
+  .reserveButton{
+    min-height:48px;
+    padding:0 1.25rem;
+    font-size:.8rem;
+  }
+
+}
+
+/* =========================
+   1024px
+   ========================= */
+
+@media(max-width:1024px){
+
+  .container{
+    min-height:96px;
+    padding:0 2rem;
+  }
+
+  .logoMark{
+    width:31px;
+    height:31px;
+  }
+
+  .logoText{
+    width:105px;
+  }
+
+  .navLinks{
+    gap:1rem;
+  }
+
+  .navLink{
+    font-size:.72rem;
+    letter-spacing:.06em;
+  }
+
+  .reserveButton{
+    min-height:46px;
+    padding:0 1rem;
+    font-size:.72rem;
+  }
+
+}
+
+/* =========================
+   850px
+   Mobile Navigation
+   ========================= */
+
+@media(max-width:850px){
+
+  .container{
+    min-height:88px;
+    padding:0 1.5rem;
+  }
+
+  .navLinks{
+    position:absolute;
+    top:100%;
+    left:0;
+    width:100%;
+    padding:1.5rem;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:1.25rem;
+    background:rgba(255,252,249,.94);
+    border-bottom:1px solid rgba(11,11,11,.08);
+    backdrop-filter:blur(20px);
+    -webkit-backdrop-filter:blur(20px);
+    opacity:0;
+    visibility:hidden;
+    transform:translateY(-15px);
+    pointer-events:none;
+    transition:
+      opacity .4s ease,
+      transform .4s cubic-bezier(.22,1,.36,1),
+      visibility .4s ease;
+  }
+
+  .navLinksOpen{
+    opacity:1;
+    visibility:visible;
+    transform:translateY(0);
+    pointer-events:auto;
+  }
+
+  .navLink{
+    font-size:.9rem;
+    padding:.35rem 0;
+  }
+
+  .reserveButton{
+    width:min(300px,100%);
+    min-height:52px;
+    margin-top:.25rem;
+    font-size:.82rem;
+  }
+
+  .menuButton{
+    display:flex;
+  }
+
+}
+
+/* =========================
+   600px
+   ========================= */
+
+@media(max-width:600px){
+
+  .container{
+    min-height:82px;
+    padding:0 1.25rem;
+  }
+
+  .logoMark{
+    width:29px;
+    height:29px;
+    margin-bottom:4px;
+  }
+
+  .logoText{
+    width:96px;
+  }
+
+  .menuButton{
+    width:43px;
+    height:43px;
+  }
+
+  .navLinks{
+    padding:1.35rem 1.25rem 1.75rem;
+    gap:1rem;
+  }
+
+  .navLink{
+    font-size:.82rem;
+  }
+
+  .reserveButton{
+    width:100%;
+    max-width:280px;
+  }
+
+}
+
+/* =========================
+   380px
+   ========================= */
+
+@media(max-width:380px){
+
+  .container{
+    padding:0 1rem;
+  }
+
+  .logoMark{
+    width:26px;
+    height:26px;
+  }
+
+  .logoText{
+    width:88px;
+  }
+
+  .menuButton{
+    width:40px;
+    height:40px;
+  }
+
+}
+
+/* =========================
+   REDUCED MOTION
+   ========================= */
+
+@media(prefers-reduced-motion:reduce){
+
+  .navbar,
+  .logo,
+  .navLink,
+  .navLink::after,
+  .reserveButton,
+  .menuButton,
+  .menuButton span,
+  .navLinks{
+    transition:none !important;
+  }
+
+  html{
+    scroll-behavior:auto;
+  }
+
+}

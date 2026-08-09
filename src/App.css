@@ -1,0 +1,12 @@
+.app-shell {
+  min-height: 100vh;
+  background: #ffffff;
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.app-main {
+  width: 100%;
+}

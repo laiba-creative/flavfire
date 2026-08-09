@@ -1,0 +1,759 @@
+.reserve {
+background:#fffcf9;
+padding:5rem 0;
+overflow:hidden;
+}
+
+
+.container {
+max-width:1366px;
+margin:0 auto;
+padding:0 1.5rem;
+}
+
+
+/* Layout */
+
+.cardWrap {
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+
+
+/* Card */
+
+.card {
+
+width:100%;
+
+max-width:620px;
+
+background:#fff;
+
+border:1px solid rgba(184,115,51,.22);
+
+border-radius:28px;
+
+padding:3rem;
+
+box-shadow:
+
+0 18px 40px rgba(0,0,0,.08);
+
+
+opacity:0;
+
+transform:
+
+translateY(70px)
+
+scale(.96);
+
+
+transition:
+
+opacity 1s ease,
+
+transform 1.2s cubic-bezier(.16,1,.3,1),
+
+box-shadow .5s ease;
+
+}
+
+
+
+.show .card {
+
+opacity:1;
+
+transform:
+
+translateY(0)
+
+scale(1);
+
+}
+
+
+
+.card:hover {
+
+box-shadow:
+
+0 30px 65px rgba(0,0,0,.12);
+
+}
+
+
+
+/* Chef Image */
+
+.imageSide {
+
+display:none;
+
+}
+
+
+
+.imageSide img {
+
+display:block;
+
+width:100%;
+
+height:auto;
+
+max-width:520px;
+
+
+opacity:0;
+
+transform:
+
+translateX(80px)
+
+translateY(40px)
+
+scale(.92);
+
+}
+
+
+
+.show .imageSide img {
+
+animation:
+
+chefReveal 1.5s cubic-bezier(.16,1,.3,1)
+
+.35s forwards;
+
+}
+
+
+
+@keyframes chefReveal {
+
+from{
+
+opacity:0;
+
+transform:
+
+translateX(80px)
+
+translateY(40px)
+
+scale(.92);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:
+
+translateX(0)
+
+translateY(0)
+
+scale(1);
+
+}
+
+}
+
+
+
+/* Heading */
+
+.heading {
+
+text-align:center;
+
+}
+
+
+
+.eyebrow {
+
+display:block;
+
+margin-bottom:.5rem;
+
+font-family:var(--font-body);
+
+font-size:1rem;
+
+letter-spacing:.22em;
+
+text-transform:uppercase;
+
+color:var(--color-ember-dark);
+
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+
+
+.show .eyebrow {
+
+animation:
+
+fadeUp 1s .25s cubic-bezier(.16,1,.3,1)
+
+forwards;
+
+}
+
+
+
+.title {
+
+font-family:var(--font-display);
+
+font-size:clamp(2rem,3vw,3rem);
+
+line-height:1.15;
+
+color:var(--color-ink);
+
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+
+
+.show .title {
+
+animation:
+
+fadeUp 1s .4s cubic-bezier(.16,1,.3,1)
+
+forwards;
+
+}
+
+
+
+.titleAccent {
+
+color:var(--color-ember);
+
+font-family:var(--font-heading-deco);
+
+font-weight:700;
+
+}
+
+
+
+.description {
+
+max-width:28rem;
+
+margin:1rem auto 0;
+
+font-family:var(--font-body);
+
+font-size:.95rem;
+
+line-height:1.8;
+
+color:var(--color-gray);
+
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+
+
+.show .description {
+
+animation:
+
+fadeUp 1s .55s cubic-bezier(.16,1,.3,1)
+
+forwards;
+
+}
+
+
+
+/* Form */
+
+.form {
+
+margin-top:2.5rem;
+
+display:flex;
+
+flex-direction:column;
+
+gap:1.25rem;
+
+}
+
+
+
+.row {
+
+display:grid;
+
+grid-template-columns:repeat(2,1fr);
+
+gap:1.25rem;
+
+}
+
+
+
+.field {
+
+width:100%;
+
+opacity:0;
+
+transform:translateY(35px);
+
+}
+
+
+
+.show .field {
+
+animation:
+
+fadeUp 1s cubic-bezier(.16,1,.3,1)
+
+forwards;
+
+}
+
+
+
+.show .row:nth-child(1) .field:nth-child(1){
+
+animation-delay:.7s;
+
+}
+
+
+.show .row:nth-child(1) .field:nth-child(2){
+
+animation-delay:.85s;
+
+}
+
+
+.show .row:nth-child(2) .field:nth-child(1){
+
+animation-delay:1s;
+
+}
+
+
+.show .row:nth-child(2) .field:nth-child(2){
+
+animation-delay:1.15s;
+
+}
+
+
+
+.label {
+
+display:block;
+
+margin-bottom:.55rem;
+
+font-family:var(--font-body);
+
+font-size:.75rem;
+
+text-transform:uppercase;
+
+color:var(--color-gray-light);
+
+}
+
+
+
+.input,
+.select {
+
+width:100%;
+
+padding:.95rem 1rem;
+
+border:1px solid rgba(184,115,51,.28);
+
+border-radius:14px;
+
+background:rgba(0,0,0,.02);
+
+font-family:var(--font-body);
+
+font-size:.95rem;
+
+color:var(--color-ink);
+
+
+transition:.3s ease;
+
+}
+
+
+
+.input::placeholder {
+
+color:var(--color-gray-light);
+
+}
+
+
+
+.input:focus,
+.select:focus {
+
+outline:none;
+
+border-color:var(--color-ember);
+
+box-shadow:
+
+0 0 0 4px rgba(217,108,44,.12);
+
+}
+
+
+
+.select {
+
+appearance:none;
+
+padding-right:2.8rem;
+
+}
+
+
+
+.inputIconWrap {
+
+position:relative;
+
+}
+
+
+
+.inputIcon {
+
+position:absolute;
+
+right:1rem;
+
+top:50%;
+
+transform:translateY(-50%);
+
+pointer-events:none;
+
+color:var(--color-gray-light);
+
+}
+
+
+
+/* Button */
+
+.submitButton {
+
+width:100%;
+
+margin-top:.75rem;
+
+padding:1rem 1.5rem;
+
+border:none;
+
+border-radius:999px;
+
+background:var(--color-ember);
+
+color:#fff;
+
+font-family:var(--font-body);
+
+font-size:.95rem;
+
+font-weight:600;
+
+cursor:pointer;
+
+
+opacity:0;
+
+transform:translateY(30px);
+
+
+box-shadow:
+
+0 12px 30px rgba(217,108,44,.25);
+
+
+transition:
+
+transform .35s ease,
+
+box-shadow .35s ease;
+
+}
+
+
+
+.show .submitButton {
+
+animation:
+
+fadeUp 1s 1.35s cubic-bezier(.16,1,.3,1)
+
+forwards;
+
+}
+
+
+
+.submitButton:hover {
+
+transform:
+
+translateY(-5px);
+
+
+box-shadow:
+
+0 20px 45px rgba(217,108,44,.35);
+
+}
+
+
+
+.submitButton:active {
+
+transform:
+
+translateY(-1px);
+
+}
+
+
+
+/* Success */
+
+.success {
+
+margin-top:2rem;
+
+text-align:center;
+
+font-family:var(--font-body);
+
+color:var(--color-ember);
+
+animation:
+
+fadeUp 1s ease both;
+
+}
+
+
+
+/* Animation */
+
+@keyframes fadeUp {
+
+from{
+
+opacity:0;
+
+transform:
+
+translateY(35px);
+
+}
+
+
+to{
+
+opacity:1;
+
+transform:
+
+translateY(0);
+
+}
+
+}
+
+
+
+/* Desktop */
+
+@media(min-width:1200px){
+
+
+.container {
+
+padding:0 4rem;
+
+}
+
+
+
+.cardWrap {
+
+justify-content:space-between;
+
+align-items:flex-end;
+
+}
+
+
+
+.card {
+
+max-width:620px;
+
+}
+
+
+
+.imageSide {
+
+display:flex;
+
+justify-content:flex-end;
+
+align-items:flex-end;
+
+flex:1;
+
+height:100%;
+
+position:relative;
+
+}
+
+
+
+.imageSide img {
+
+width:580px;
+
+max-width:none;
+
+margin-left:-100px;
+
+margin-bottom:-5rem;
+
+}
+
+}
+
+
+
+/* Tablet */
+
+@media(max-width:1023px){
+
+.container {
+
+padding:0 2rem;
+
+}
+
+}
+
+
+
+/* Mobile */
+
+@media(max-width:640px){
+
+
+.reserve {
+
+padding:4rem 0;
+
+}
+
+
+
+.container {
+
+padding:0 1.25rem;
+
+}
+
+
+
+.card {
+
+padding:2rem 1.5rem;
+
+border-radius:22px;
+
+}
+
+
+
+.row {
+
+grid-template-columns:1fr;
+
+}
+
+
+
+.title {
+
+font-size:2rem;
+
+}
+
+
+
+.description {
+
+font-size:.9rem;
+
+}
+
+
+
+.submitButton {
+
+padding:.95rem;
+
+}
+
+}
